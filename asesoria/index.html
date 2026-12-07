@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Asesoría 1 a 1 · Factor V</title>
+<meta name="description" content="Formulario previo de la Asesoría 1 a 1 de Factor V. Respóndelo antes de nuestra reunión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  /* Formulario previo de la Asesoría 1 a 1 (Factor V). Las preguntas salen de productos/asesoria/formulario.md */
+  :root { --crema: #FDF4DF; --burdeo: #661430; --rosado: #FF5BBF; --rosado-claro: #FFB8E3; --rosado-suave: #FFE3F3; --amarillo: #FFF9CC; --blanco: #FFFFFF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Poppins", sans-serif; color: var(--burdeo); background: var(--crema); line-height: 1.55; }
+  .contenedor { width: min(760px, 100% - 32px); margin-inline: auto; position: relative; z-index: 1; }
+  section { position: relative; }
+
+  /* Portada */
+  .portada { padding: 56px 0 36px; text-align: center; }
+  .marca { font-weight: 800; font-size: 1.5rem; letter-spacing: .04em; }
+  .marca .v { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--rosado); font-size: 2.6rem; margin-left: 2px; }
+  h1 { font-weight: 800; text-transform: uppercase; font-size: clamp(2.3rem, 9vw, 4rem); line-height: 1; margin-top: 18px; }
+  .manuscrita { display: block; font-family: "Great Vibes", cursive; font-weight: 400; text-transform: none; color: var(--rosado);
+                font-size: clamp(3.2rem, 13vw, 5.6rem); line-height: .8; }
+  .bajada { max-width: 46ch; margin: 22px auto 0; font-size: 1.05rem; }
+  .tiempo { display: inline-block; margin-top: 16px; font-weight: 600; font-size: .9rem; color: var(--rosado); }
+
+  /* Bloques del formulario */
+  form { padding-bottom: 72px; }
+  .bloque { background: var(--blanco); border-radius: 26px; padding: 28px 26px; margin-bottom: 20px; box-shadow: 0 14px 34px rgba(102,20,48,.08); }
+  .bloque h2 { font-weight: 800; text-transform: uppercase; font-size: 1.2rem; line-height: 1.2; letter-spacing: .02em; margin-bottom: 18px; }
+  .bloque h2 .num { color: var(--rosado); margin-right: 8px; }
+  .pregunta { margin-bottom: 20px; }
+  .pregunta:last-child { margin-bottom: 0; }
+  label.titulo, .titulo { display: block; font-weight: 600; font-size: .98rem; line-height: 1.35; margin-bottom: 8px; }
+  .titulo .req { color: var(--rosado); }
+  .titulo small { display: block; font-weight: 400; font-size: .84rem; opacity: .8; margin-top: 2px; }
+  input[type=text], input[type=email], input[type=tel], textarea {
+    width: 100%; padding: 13px 16px; border-radius: 14px; border: 2px solid var(--rosado-claro); background: var(--blanco);
+    font: inherit; font-size: 1rem; color: var(--burdeo); }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--rosado); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+
+  /* Opciones como fichas */
+  .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opciones label { cursor: pointer; }
+  .opciones input { position: absolute; opacity: 0; pointer-events: none; }
+  .opciones span { display: inline-block; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--rosado-claro); font-size: .92rem; font-weight: 500;
+                   transition: background .15s, border-color .15s, color .15s; }
+  .opciones input:checked + span { background: var(--rosado); border-color: var(--rosado); color: var(--blanco); }
+  .opciones input:focus-visible + span { outline: 3px solid var(--burdeo); outline-offset: 2px; }
+  .pregunta.falta .titulo { color: #C62828; }
+  .pregunta.falta input[type=text], .pregunta.falta input[type=email], .pregunta.falta input[type=tel], .pregunta.falta textarea, .pregunta.falta .opciones span { border-color: #E57373; }
+
+  .trampa { position: absolute; left: -9999px; }
+  .enviar { text-align: center; margin-top: 28px; }
+  .boton { font: inherit; font-weight: 800; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .04em;
+           background: var(--burdeo); color: var(--crema); border: 0; border-radius: 999px; padding: 17px 40px; cursor: pointer; transition: transform .15s; }
+  .boton:hover { transform: translateY(-2px); }
+  .boton:disabled { opacity: .6; cursor: wait; transform: none; }
+  .aviso { margin-top: 14px; font-weight: 600; font-size: .92rem; min-height: 1.4em; }
+  .aviso.error { color: #C62828; }
+
+  /* Gracias */
+  .gracias { text-align: center; padding: 40px 26px; }
+  .gracias strong { display: block; font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1.1; margin-bottom: 10px; }
+  .gracias .firma { font-family: "Great Vibes", cursive; color: var(--rosado); font-size: 2.2rem; margin-top: 10px; }
+  [hidden] { display: none !important; }
+
+  footer { background: var(--burdeo); color: var(--crema); text-align: center; padding: 22px 16px; font-size: .85rem; }
+  footer a { color: var(--crema); }
+  .brillo { position: absolute; z-index: 0; pointer-events: none; line-height: 1; color: var(--rosado); animation: brillo 2.4s ease-in-out infinite; }
+  @keyframes brillo { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .brillo { animation: none; } }
+  @media (max-width: 600px) { .dos { grid-template-columns: 1fr; } .bloque { padding: 24px 18px; } }
+</style>
+</head>
+<body>
+
+<main>
+  <section class="portada">
+    <span class="brillo" aria-hidden="true" style="top:18%;left:8%;font-size:1.6rem">✦</span>
+    <span class="brillo" aria-hidden="true" style="top:40%;right:7%;font-size:1.1rem;animation-delay:.8s">✦</span>
+    <div class="contenedor">
+      <div class="marca">FACTOR<span class="v">V</span></div>
+      <h1>Asesoría <span class="manuscrita">1 a 1</span></h1>
+      <p class="bajada">Este formulario es tu primer entrenamiento. Respóndelo con calma y con la verdad, mientras más me cuentes, más tuyos van a ser tus 12 guiones.</p>
+      <span class="tiempo">✦ Te toma unos 15 minutos ✦</span>
+    </div>
+  </section>
+
+  <div class="contenedor">
+    <form id="formulario" novalidate>
+      <input class="trampa" type="text" name="_trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="bloque">
+        <h2><span class="num">01</span>Quién eres</h2>
+        <div class="dos">
+          <div class="pregunta"><label class="titulo" for="nombre">Tu nombre <span class="req">*</span></label><input type="text" id="nombre" name="Nombre" required autocomplete="name"></div>
+          <div class="pregunta"><label class="titulo" for="ciudad">Ciudad <span class="req">*</span></label><input type="text" id="ciudad" name="Ciudad" required></div>
+          <div class="pregunta"><label class="titulo" for="instagram">Tu Instagram <span class="req">*</span></label><input type="text" id="instagram" name="Instagram" required placeholder="@tucuenta"></div>
+          <div class="pregunta"><label class="titulo" for="tiktok">Tu TikTok</label><input type="text" id="tiktok" name="TikTok" placeholder="si tienes"></div>
+          <div class="pregunta"><label class="titulo" for="whatsapp">WhatsApp <span class="req">*</span></label><input type="tel" id="whatsapp" name="WhatsApp" required autocomplete="tel" placeholder="+56 9"></div>
+          <div class="pregunta"><label class="titulo" for="correo">Correo <span class="req">*</span></label><input type="email" id="correo" name="Correo" required autocomplete="email"></div>
+        </div>
+        <div class="pregunta"><span class="titulo">Prefieres la reunión online o presencial? <span class="req">*</span></span>
+          <div class="opciones" data-name="Reunión" data-required>
+            <label><input type="radio" name="Reunión" value="Online"><span>Online</span></label>
+            <label><input type="radio" name="Reunión" value="Presencial en Antofagasta"><span>Presencial en Antofagasta</span></label>
+          </div></div>
+        <div class="pregunta"><span class="titulo">Hoy eres… <span class="req">*</span></span>
+          <div class="opciones" data-name="Perfil" data-required>
+            <label><input type="radio" name="Perfil" value="Creadora de contenido"><span>Creadora de contenido</span></label>
+            <label><input type="radio" name="Perfil" value="Tengo un negocio o emprendimiento"><span>Tengo un negocio o emprendimiento</span></label>
+            <label><input type="radio" name="Perfil" value="Profesional que quiere posicionar su marca personal"><span>Profesional y quiero posicionar mi marca personal</span></label>
+            <label><input type="radio" name="Perfil" value="Otro"><span>Otro</span></label>
+          </div></div>
+        <div class="pregunta"><label class="titulo" for="dedicas">Cuéntame a qué te dedicas y, si vendes algo, qué vendes <span class="req">*</span></label><textarea id="dedicas" name="A qué se dedica" required></textarea></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">02</span>Tus pasiones</h2>
+        <div class="pregunta"><label class="titulo" for="pasiones">Anota las cosas que te gustan y se te dan bien <span class="req">*</span><small>Aunque parezcan no tener relación entre ellas</small></label><textarea id="pasiones" name="Pasiones" required></textarea></div>
+        <div class="pregunta"><label class="titulo" for="silencio">Qué es lo que más te gusta hacer cuando nadie te está mirando?<small>Algo que estés construyendo en silencio también cuenta</small></label><textarea id="silencio" name="En silencio"></textarea></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">03</span>Tu nicho</h2>
+        <div class="pregunta"><label class="titulo" for="ideal">Describe a tu seguidora o cliente ideal como si fuera una amiga <span class="req">*</span><small>Edad, etapa de vida, qué le preocupa, qué sueña</small></label><textarea id="ideal" name="Cliente ideal" required></textarea></div>
+        <div class="pregunta"><label class="titulo" for="temas">De qué temas te gustaría hablarle? <span class="req">*</span></label><textarea id="temas" name="Temas" required></textarea></div>
+        <div class="pregunta"><label class="titulo" for="disfruta">Cuáles de esos temas disfrutas crear, no solo consumir? <span class="req">*</span></label><textarea id="disfruta" name="Temas que disfruta crear" required></textarea></div>
+        <div class="pregunta"><label class="titulo" for="incomodo">Hay algún tipo de contenido que hayas hecho porque "funciona", pero no te sentiste cómoda haciéndolo?</label><textarea id="incomodo" name="Contenido incómodo"></textarea></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">04</span>Tu vitrina</h2>
+        <div class="pregunta"><span class="titulo">Si tu perfil fuera una emoción, cuál sería? <span class="req">*</span></span>
+          <div class="opciones" data-name="Emoción" data-required>
+            <label><input type="radio" name="Emoción" value="Alegría"><span>Alegría</span></label>
+            <label><input type="radio" name="Emoción" value="Calma"><span>Calma</span></label>
+            <label><input type="radio" name="Emoción" value="Lujo"><span>Lujo</span></label>
+            <label><input type="radio" name="Emoción" value="Energía"><span>Energía</span></label>
+            <label><input type="radio" name="Emoción" value="Cercanía"><span>Cercanía</span></label>
+            <label><input type="radio" name="Emoción" value="Inspiración"><span>Inspiración</span></label>
+            <label><input type="radio" name="Emoción" value="Otra"><span>Otra</span></label>
+          </div></div>
+        <div class="pregunta"><span class="titulo">Tienes colores o tipografías definidas para tu marca?</span>
+          <div class="opciones" data-name="Colores y tipografías">
+            <label><input type="radio" name="Colores y tipografías" value="Sí, las uso siempre"><span>Sí, las uso siempre</span></label>
+            <label><input type="radio" name="Colores y tipografías" value="Tengo, pero no las uso siempre"><span>Tengo, pero no las uso siempre</span></label>
+            <label><input type="radio" name="Colores y tipografías" value="Todavía no"><span>Todavía no</span></label>
+          </div></div>
+        <div class="pregunta"><label class="titulo" for="musica">Qué estilo de música va contigo y cuál definitivamente no?</label><textarea id="musica" name="Música"></textarea></div>
+        <div class="pregunta"><span class="titulo">Mira tus últimas nueve publicaciones. Sientes que parecen de la misma persona?</span>
+          <div class="opciones" data-name="Perfil coherente">
+            <label><input type="radio" name="Perfil coherente" value="Sí"><span>Sí</span></label>
+            <label><input type="radio" name="Perfil coherente" value="Más o menos"><span>Más o menos</span></label>
+            <label><input type="radio" name="Perfil coherente" value="No"><span>No</span></label>
+          </div></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">05</span>Tu contenido</h2>
+        <div class="pregunta"><label class="titulo" for="mejor">Pega el link del video que mejor te ha funcionado <span class="req">*</span></label><input type="text" id="mejor" name="Mejor video" required placeholder="https://"></div>
+        <div class="pregunta"><label class="titulo" for="sabes">Qué sabes tú que otras personas no saben? <span class="req">*</span><small>Datos, lugares, trucos o experiencias de tu rubro o tu ciudad</small></label><textarea id="sabes" name="Lo que sabe que otros no" required></textarea></div>
+        <div class="pregunta"><span class="titulo">Qué se te hace fácil crear? <span class="req">*</span><small>Puedes marcar varias</small></span>
+          <div class="opciones" data-name="Fácil de crear" data-required>
+            <label><input type="checkbox" name="Fácil de crear" value="Hablar a cámara"><span>Hablar a cámara</span></label>
+            <label><input type="checkbox" name="Fácil de crear" value="Voz en off sobre tomas"><span>Voz en off sobre tomas</span></label>
+            <label><input type="checkbox" name="Fácil de crear" value="Tutoriales o paso a paso"><span>Tutoriales o paso a paso</span></label>
+            <label><input type="checkbox" name="Fácil de crear" value="Recomendaciones y lugares"><span>Recomendaciones y lugares</span></label>
+            <label><input type="checkbox" name="Fácil de crear" value="Mostrar mi rutina"><span>Mostrar mi rutina</span></label>
+            <label><input type="checkbox" name="Fácil de crear" value="Contar historias personales"><span>Contar historias personales</span></label>
+            <label><input type="checkbox" name="Fácil de crear" value="Contenido estético sin hablar"><span>Contenido estético sin hablar</span></label>
+            <label><input type="checkbox" name="Fácil de crear" value="Humor o trends"><span>Humor o trends</span></label>
+          </div></div>
+        <div class="pregunta"><span class="titulo">Y qué se te hace difícil?<small>Puedes marcar varias</small></span>
+          <div class="opciones" data-name="Difícil">
+            <label><input type="checkbox" name="Difícil" value="Tener ideas"><span>Tener ideas</span></label>
+            <label><input type="checkbox" name="Difícil" value="Hablar a cámara"><span>Hablar a cámara</span></label>
+            <label><input type="checkbox" name="Difícil" value="Ser constante"><span>Ser constante</span></label>
+            <label><input type="checkbox" name="Difícil" value="Editar"><span>Editar</span></label>
+            <label><input type="checkbox" name="Difícil" value="Saber qué publicar"><span>Saber qué publicar</span></label>
+            <label><input type="checkbox" name="Difícil" value="Vender sin sentirme vendedora"><span>Vender sin sentirme vendedora</span></label>
+            <label><input type="checkbox" name="Difícil" value="Exponerme"><span>Exponerme</span></label>
+          </div></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">06</span>Tu ritmo</h2>
+        <div class="pregunta"><span class="titulo">Cuántas veces publicas hoy a la semana? <span class="req">*</span></span>
+          <div class="opciones" data-name="Publica a la semana" data-required>
+            <label><input type="radio" name="Publica a la semana" value="No publico"><span>No publico</span></label>
+            <label><input type="radio" name="Publica a la semana" value="1"><span>1</span></label>
+            <label><input type="radio" name="Publica a la semana" value="2"><span>2</span></label>
+            <label><input type="radio" name="Publica a la semana" value="3 o más"><span>3 o más</span></label>
+          </div></div>
+        <div class="pregunta"><label class="titulo" for="horas">Cuántas horas a la semana le puedes dedicar a grabar y editar? <span class="req">*</span></label><input type="text" id="horas" name="Horas a la semana" required></div>
+        <div class="pregunta"><label class="titulo" for="dia">Cómo es un día normal tuyo?<small>Lo que haces desde que te levantas también puede ser contenido</small></label><textarea id="dia" name="Día normal"></textarea></div>
+        <div class="pregunta"><span class="titulo">Con qué grabas? <span class="req">*</span></span>
+          <div class="opciones" data-name="Graba con" data-required>
+            <label><input type="radio" name="Graba con" value="Celular"><span>Celular</span></label>
+            <label><input type="radio" name="Graba con" value="Cámara"><span>Cámara</span></label>
+            <label><input type="radio" name="Graba con" value="Las dos"><span>Las dos</span></label>
+          </div></div>
+        <div class="pregunta"><span class="titulo">Con qué editas? <span class="req">*</span></span>
+          <div class="opciones" data-name="Edita con" data-required>
+            <label><input type="radio" name="Edita con" value="CapCut"><span>CapCut</span></label>
+            <label><input type="radio" name="Edita con" value="Edits"><span>Edits</span></label>
+            <label><input type="radio" name="Edita con" value="InShot"><span>InShot</span></label>
+            <label><input type="radio" name="Edita con" value="Otra"><span>Otra</span></label>
+            <label><input type="radio" name="Edita con" value="Todavía no edito"><span>Todavía no edito</span></label>
+          </div></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">07</span>Tus números</h2>
+        <div class="pregunta"><label class="titulo" for="seguidores">Cuántos seguidores tienes hoy en tu red principal? <span class="req">*</span></label><input type="text" id="seguidores" name="Seguidores" required inputmode="numeric"></div>
+        <div class="pregunta"><span class="titulo">Qué métrica te gustaría mejorar primero? <span class="req">*</span></span>
+          <div class="opciones" data-name="Métrica a mejorar" data-required>
+            <label><input type="radio" name="Métrica a mejorar" value="Seguidores"><span>Seguidores</span></label>
+            <label><input type="radio" name="Métrica a mejorar" value="Visualizaciones"><span>Visualizaciones</span></label>
+            <label><input type="radio" name="Métrica a mejorar" value="Compartidos"><span>Compartidos</span></label>
+            <label><input type="radio" name="Métrica a mejorar" value="Mensajes y ventas"><span>Mensajes y ventas</span></label>
+            <label><input type="radio" name="Métrica a mejorar" value="Comentarios"><span>Comentarios</span></label>
+          </div></div>
+        <div class="pregunta"><span class="titulo">Publicas lo mismo en Instagram y en TikTok?</span>
+          <div class="opciones" data-name="Mismo contenido IG y TikTok">
+            <label><input type="radio" name="Mismo contenido IG y TikTok" value="Sí"><span>Sí</span></label>
+            <label><input type="radio" name="Mismo contenido IG y TikTok" value="No"><span>No</span></label>
+            <label><input type="radio" name="Mismo contenido IG y TikTok" value="Solo uso una red"><span>Solo uso una red</span></label>
+          </div></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">08</span>Tu muro</h2>
+        <div class="pregunta"><span class="titulo">Te sientes cómoda saliendo en cámara? <span class="req">*</span></span>
+          <div class="opciones" data-name="En cámara" data-required>
+            <label><input type="radio" name="En cámara" value="Sí, me encanta"><span>Sí, me encanta</span></label>
+            <label><input type="radio" name="En cámara" value="Me cuesta, pero quiero hacerlo"><span>Me cuesta, pero quiero hacerlo</span></label>
+            <label><input type="radio" name="En cámara" value="Prefiero no mostrar mi cara"><span>Prefiero no mostrar mi cara</span></label>
+          </div></div>
+        <div class="pregunta"><label class="titulo" for="frena">Qué es lo que más te frena hoy para crear contenido? <span class="req">*</span></label><textarea id="frena" name="Lo que la frena" required></textarea></div>
+        <div class="pregunta"><label class="titulo" for="referentes">Nombra de 3 a 5 cuentas que admires y cuéntame qué te gustaría adaptar de cada una <span class="req">*</span><small>Pega los links</small></label><textarea id="referentes" name="Referentes" required></textarea></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">09</span>Tu comunidad</h2>
+        <div class="pregunta"><span class="titulo">Hoy respondes los comentarios y mensajes?</span>
+          <div class="opciones" data-name="Responde comentarios">
+            <label><input type="radio" name="Responde comentarios" value="Siempre"><span>Siempre</span></label>
+            <label><input type="radio" name="Responde comentarios" value="A veces"><span>A veces</span></label>
+            <label><input type="radio" name="Responde comentarios" value="Casi nunca"><span>Casi nunca</span></label>
+          </div></div>
+        <div class="pregunta"><label class="titulo" for="colaborar">Hay alguna creadora o negocio de tu ciudad o tu rubro con quien te gustaría colaborar?</label><textarea id="colaborar" name="Colaboraciones"></textarea></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">10</span>Tus marcas</h2>
+        <div class="pregunta"><label class="titulo" for="suena">Con qué rubros o marcas sueñas trabajar? <span class="req">*</span></label><textarea id="suena" name="Marcas soñadas" required></textarea></div>
+        <div class="pregunta"><label class="titulo" for="intransables">Con qué rubros no trabajarías por ningún monto?</label><textarea id="intransables" name="Rubros intransables"></textarea></div>
+        <div class="pregunta"><span class="titulo">Ya has trabajado con marcas?</span>
+          <div class="opciones" data-name="Trabajo con marcas">
+            <label><input type="radio" name="Trabajo con marcas" value="Sí, con pago"><span>Sí, con pago</span></label>
+            <label><input type="radio" name="Trabajo con marcas" value="Sí, con canje"><span>Sí, con canje</span></label>
+            <label><input type="radio" name="Trabajo con marcas" value="Todavía no"><span>Todavía no</span></label>
+          </div></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">11</span>Tu meta</h2>
+        <div class="pregunta"><span class="titulo">Cuál es tu objetivo principal para los próximos 3 meses? <span class="req">*</span></span>
+          <div class="opciones" data-name="Objetivo 3 meses" data-required>
+            <label><input type="radio" name="Objetivo 3 meses" value="Crecer en seguidores"><span>Crecer en seguidores</span></label>
+            <label><input type="radio" name="Objetivo 3 meses" value="Vender más"><span>Vender más</span></label>
+            <label><input type="radio" name="Objetivo 3 meses" value="Posicionarme como experta"><span>Posicionarme como experta</span></label>
+            <label><input type="radio" name="Objetivo 3 meses" value="Trabajar con marcas"><span>Trabajar con marcas</span></label>
+            <label><input type="radio" name="Objetivo 3 meses" value="Empezar a monetizar mi contenido"><span>Empezar a monetizar mi contenido</span></label>
+          </div></div>
+        <div class="pregunta"><span class="titulo">Hoy ganas plata con tus redes?</span>
+          <div class="opciones" data-name="Ingresos por redes">
+            <label><input type="radio" name="Ingresos por redes" value="Sí, es mi ingreso principal"><span>Sí, es mi ingreso principal</span></label>
+            <label><input type="radio" name="Ingresos por redes" value="Sí, es un ingreso extra"><span>Sí, es un ingreso extra</span></label>
+            <label><input type="radio" name="Ingresos por redes" value="Todavía no"><span>Todavía no</span></label>
+          </div></div>
+        <div class="pregunta"><label class="titulo" for="admiras">Describe a la versión de ti que admiras dentro de tres años <span class="req">*</span><small>Qué hace, cómo se ve su cuenta, cómo se siente</small></label><textarea id="admiras" name="Versión que admira" required></textarea></div>
+      </div>
+
+      <div class="bloque">
+        <h2><span class="num">12</span>Antes de terminar</h2>
+        <div class="pregunta"><label class="titulo" for="algomas">Algo más que quieras que sepa antes de nuestra reunión?</label><textarea id="algomas" name="Algo más"></textarea></div>
+      </div>
+
+      <div class="enviar">
+        <button class="boton" type="submit" id="boton">Enviar mis respuestas</button>
+        <p class="aviso" id="aviso" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="bloque gracias" id="gracias" hidden>
+      <strong>Listo, ya diste el primer paso!</strong>
+      <p>Voy a revisar todo con calma y nos vemos en la reunión con ideas para ti.</p>
+      <p class="firma">Vale ✦</p>
+    </div>
+  </div>
+</main>
+
+<footer>Factor V · <a href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Escríbeme por Instagram</a></footer>
+
+<script>
+  // Link de la implementación de Apps Script (productos/asesoria/apps-script.gs), proyecto "Formulario Asesorías"
+  const URL_PLANILLA = "https://script.google.com/macros/s/AKfycbxHr8EpavURFDyqmdGa72nHpGm61XSNFUkJNUlNDvAWofHS1-82vYv485mOJdrEo8w/exec";
+
+  const form = document.getElementById("formulario");
+  const aviso = document.getElementById("aviso");
+  const boton = document.getElementById("boton");
+
+  // Nombres de las columnas en el orden del formulario, sin repetir
+  function columnas() {
+    const vistas = [];
+    form.querySelectorAll("[name]").forEach(el => {
+      if (!el.name.startsWith("_") && !vistas.includes(el.name)) vistas.push(el.name);
+    });
+    return vistas;
+  }
+
+  function validar() {
+    let primera = null;
+    form.querySelectorAll(".pregunta").forEach(p => p.classList.remove("falta"));
+    form.querySelectorAll("[required]").forEach(el => {
+      const ok = el.value.trim() !== "" && (el.type !== "email" || /.+@.+\..+/.test(el.value));
+      if (!ok) { el.closest(".pregunta").classList.add("falta"); primera = primera || el; }
+    });
+    form.querySelectorAll(".opciones[data-required]").forEach(g => {
+      if (!g.querySelector("input:checked")) { g.closest(".pregunta").classList.add("falta"); primera = primera || g; }
+    });
+    return primera;
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    aviso.className = "aviso";
+    const falta = validar();
+    if (falta) {
+      aviso.textContent = "Te faltan algunas respuestas, las marqué en rojo.";
+      aviso.classList.add("error");
+      falta.closest(".pregunta").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (!URL_PLANILLA) {
+      aviso.textContent = "El formulario todavía no está conectado. Escríbeme por Instagram, porfa.";
+      aviso.classList.add("error");
+      return;
+    }
+    const respuestas = {};
+    columnas().forEach(nombre => {
+      respuestas[nombre] = [...form.querySelectorAll(`[name="${nombre}"]`)]
+        .filter(el => (el.type === "radio" || el.type === "checkbox") ? el.checked : true)
+        .map(el => el.value.trim()).join(", ");
+    });
+    const datos = new URLSearchParams();
+    datos.append("_datos", JSON.stringify(respuestas));
+    datos.append("_trampa", form._trampa.value);
+
+    boton.disabled = true;
+    boton.textContent = "Enviando…";
+    try {
+      // Apps Script no devuelve permisos de lectura al navegador, por eso se envía sin leer la respuesta
+      await fetch(URL_PLANILLA, { method: "POST", mode: "no-cors", body: datos });
+      form.hidden = true;
+      document.getElementById("gracias").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      aviso.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.";
+      aviso.classList.add("error");
+      boton.disabled = false;
+      boton.textContent = "Enviar mis respuestas";
+    }
+  });
+
+  // Al marcar una respuesta, se quita el rojo de esa pregunta
+  form.addEventListener("input", e => e.target.closest(".pregunta")?.classList.remove("falta"));
+</script>
+</body>
+</html>
