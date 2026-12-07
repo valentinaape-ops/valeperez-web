@@ -158,6 +158,15 @@
   .plan .precio small { font-family: "Poppins", sans-serif; font-size: .85rem; }
   .plan ul { margin: 16px 0 24px 18px; font-size: .92rem; flex: 1; }
   .plan li { margin-bottom: 6px; }
+  .asesoria { background: var(--crema); color: var(--tinta); border-radius: 24px; padding: 32px; margin-top: 20px;
+              display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; outline: 4px solid var(--rosado); }
+  .asesoria h3 { font-weight: 800; font-size: 1.6rem; text-transform: uppercase; color: var(--burdeo); line-height: 1.1; margin: 12px 0 10px; }
+  .asesoria .precio { font-family: "Alfa Slab One", serif; font-size: 2.2rem; color: var(--burdeo); margin: 10px 0 18px; }
+  .asesoria .precio small { font-family: "Poppins", sans-serif; font-size: .85rem; }
+  .asesoria .sello { display: inline-block; }
+  .asesoria ul { margin-left: 18px; font-size: .95rem; }
+  .asesoria li { margin-bottom: 8px; }
+  .asesoria .nota { font-size: .85rem; margin-top: 12px; }
   .sello { align-self: flex-start; background: var(--rosado); color: var(--blanco); font-size: .75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
 
   /* Cifras */
@@ -189,6 +198,7 @@
     .metodo { grid-template-columns: 1fr 1fr; }
     .cifras ul { grid-template-columns: 1fr 1fr; }
     .planes { grid-template-columns: 1fr; }
+    .asesoria { grid-template-columns: 1fr; gap: 20px; padding: 28px; }
     section { padding: 64px 0; }
   }
 </style>
@@ -430,6 +440,25 @@
           <a class="boton boton-borde" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Lo quiero</a>
         </article>
       </div>
+
+      <!-- Asesoría 1 a 1: para quien graba y edita por su cuenta -->
+      <article class="asesoria" id="asesoria">
+        <div>
+          <span class="sello">Nuevo</span>
+          <h3>Asesoría 1 a 1</h3>
+          <p>Prefieres grabar y editar tú? Nos juntamos, te armo el plan y sales con tu mes de contenido resuelto.</p>
+          <p class="precio">$50.000 <small>CLP · pago único</small></p>
+          <a class="boton boton-burdeo" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Quiero mi asesoría</a>
+          <p class="nota">Escríbeme <strong>ASESORÍA</strong> por inbox y te cuento cómo partimos.</p>
+        </div>
+        <ul>
+          <li>Formulario previo, para llegar a la reunión conociendo tu cuenta</li>
+          <li>Reunión de 1 hora, online o presencial</li>
+          <li>Hoja de ruta escrita, hecha para ti</li>
+          <li>12 guiones en formatos virales, 3 por semana durante un mes</li>
+          <li>Feedback de tus videos grabados</li>
+        </ul>
+      </article>
       <!-- Testimonios: se agregan cuando Valentina los tenga -->
     </div>
   </section>
@@ -443,7 +472,7 @@
     <div class="contenedor">
       <span class="etiqueta">Contacto</span>
       <h2>Hablamos?</h2>
-      <p>Escríbeme por inbox de Instagram con la palabra <strong>PLANES</strong> y vemos qué necesitan tus redes.</p>
+      <p>Escríbeme por inbox de Instagram con la palabra <strong>PLANES</strong> o <strong>ASESORÍA</strong> y vemos qué necesitan tus redes.</p>
       <div class="redes">
         <a class="boton boton-rosado" href="https://www.instagram.com/valeperez.e/" target="_blank" rel="noopener">Instagram</a>
         <a class="boton boton-rosado" href="https://www.tiktok.com/@valeperez.e" target="_blank" rel="noopener">TikTok</a>
