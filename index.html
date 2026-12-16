@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vale Pérez · Tus redes pueden trabajar para ti</title>
-<meta name="description" content="Vale Pérez: creadora de contenido y runner en Antofagasta. Ebook De 0 a 10K para creadoras y planes de community manager con Factor V para negocios.">
+<meta name="description" content="Vale Pérez y su agencia Factor V, en Antofagasta. Community manager, desarrollo web, asesorías 1 a 1 y el ebook De 0 a 10K.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Great+Vibes&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -46,6 +46,24 @@
   .menu a:hover { color: var(--rosado); }
   .menu .pestana { background: var(--rosado); color: var(--blanco); padding: 6px 14px; border-radius: 999px; font-weight: 700; }
   .menu .pestana:hover { color: var(--blanco); }
+
+  .menu .pestana-fv { background: var(--burdeo); color: var(--crema); }
+  .menu .pestana-fv:hover { color: var(--crema); }
+  .subtitulo, .asesoria { scroll-margin-top: 80px; }
+  section[id] { scroll-margin-top: 60px; }
+
+  /* Servicios: cuatro accesos directos con precio */
+  .servicios { background: var(--blanco); }
+  .servicios .cabeza { text-align: center; margin-bottom: 20px; }
+  .opciones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .opcion { background: var(--amarillo); border: 3px solid var(--rosado); border-radius: 24px; padding: 24px; text-decoration: none;
+            display: flex; flex-direction: column; gap: 10px; transition: transform .15s; }
+  .opcion:hover { transform: translateY(-4px); }
+  .opcion h3 { font-weight: 800; font-size: 1.2rem; line-height: 1.15; text-transform: uppercase; }
+  .opcion p { font-size: .95rem; }
+  .opcion .valor { font-family: "Alfa Slab One", serif; font-size: 1.4rem; line-height: 1.2; margin-top: auto; white-space: nowrap; }
+  .opcion .valor small { font-family: "Poppins", sans-serif; font-size: .75rem; }
+  .opcion .ir { font-weight: 800; color: var(--rosado); }
 
   /* Herramientas gratis (hacen volver a la gente a la web) */
   .herramientas { background: var(--amarillo); }
@@ -146,7 +164,10 @@
   .negocios { background: var(--burdeo); color: var(--crema); }
   .negocios .etiqueta { background: var(--crema); color: var(--burdeo); }
   .firma { font-family: "Great Vibes", cursive; font-size: 2rem; }
-  .metodo { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 32px 0 64px; }
+  .negocios h2 .firma { font-size: clamp(3.4rem, 9vw, 5.2rem); font-weight: 400; line-height: 1.1; }
+  .subtitulo { font-weight: 800; font-size: 1.5rem; line-height: 1.2; text-transform: uppercase; margin-top: 48px; }
+  .baja-sub { margin: 6px 0 24px; }
+  .metodo { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 0; }
   .metodo li { counter-increment: paso; background: #ffffff12; border-radius: 16px; padding: 20px; }
   .metodo li::before { content: "0" counter(paso); display: block; font-weight: 800; font-size: 1.4rem; color: var(--rosado); }
   .metodo strong { display: block; margin-bottom: 4px; }
@@ -158,6 +179,7 @@
   .plan .precio small { font-family: "Poppins", sans-serif; font-size: .85rem; }
   .plan ul { margin: 16px 0 24px 18px; font-size: .92rem; flex: 1; }
   .plan li { margin-bottom: 6px; }
+  .plan .boton { text-align: center; }
   .asesoria { background: var(--crema); color: var(--tinta); border-radius: 24px; padding: 32px; margin-top: 20px;
               display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; outline: 4px solid var(--rosado); }
   .asesoria h3 { font-weight: 800; font-size: 1.6rem; text-transform: uppercase; color: var(--burdeo); line-height: 1.1; margin: 12px 0 10px; }
@@ -191,13 +213,17 @@
   /* Celular */
   @media (max-width: 820px) {
     .menu li:not(.movil) { display: none; }
-    .menu .pestana { font-size: .85rem; padding: 6px 12px; }
+    .menu .pestana { font-size: .8rem; padding: 6px 11px; white-space: nowrap; }
     .portada .contenedor, .sobre .contenedor, .creadoras .contenedor { grid-template-columns: 1fr; }
     .escenario { height: 440px; } .escenario .recorte { height: 340px; }
     .portada .brillo:first-child { top: 2% !important; left: auto !important; right: 8% !important; }
     .metodo { grid-template-columns: 1fr 1fr; }
     .cifras ul { grid-template-columns: 1fr 1fr; }
     .planes { grid-template-columns: 1fr; }
+    .opciones { grid-template-columns: 1fr; }
+    .menu { gap: 8px; }
+    nav { gap: 8px; }
+    .logo { font-size: 1.25rem; white-space: nowrap; }
     .asesoria { grid-template-columns: 1fr; gap: 20px; padding: 28px; }
     section { padding: 64px 0; }
   }
@@ -206,16 +232,16 @@
 <body>
 
 
-<a class="anuncio" href="#creadoras">✦ <strong>De 0 a 10K ya está disponible</strong> · <span class="js-barra">$9.990 por 48 horas</span> <span>Ver el ebook →</span></a>
+<a class="anuncio" href="#creadoras">✦ <strong>De 0 a 10K ya está disponible</strong> · <span class="js-barra">$15.000</span> <span>Ver el ebook →</span></a>
 
 <header>
   <nav class="contenedor">
     <a class="logo" href="#inicio">Vale Pérez</a>
     <ul class="menu">
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#creadoras">Creadoras</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li class="movil"><a class="pestana pestana-fv" href="#factor-v">Factor V</a></li>
       <li class="movil"><a class="pestana" href="#creadoras">✦ Mi ebook</a></li>
-      <li><a href="#negocios">Negocios</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
   </nav>
@@ -230,16 +256,13 @@
     <span class="brillo" aria-hidden="true" style="color:var(--rosado);top:88%;left:8%;font-size:1.1rem;animation-delay:1.6s">✦</span>
     <div class="contenedor">
       <div>
-        <span class="etiqueta">Mi ebook · ya disponible</span>
-        <h1>De 0 a <span>10K</span></h1>
-        <p class="bajada">Cómo crecer en redes y ganar dinero con tu contenido. Mi camino como creadora y runner, kilómetro a kilómetro.</p>
-        <p class="cuenta js-cuenta" aria-live="polite"></p>
-        <div class="precios js-precios"><span class="antes">$15.000</span><span class="ahora">$9.990</span></div>
-        <div class="caminos" style="margin-top:18px">
-          <a class="boton boton-rosado js-comprar" href="https://mpago.la/2sXXXgu" target="_blank" rel="noopener">Quiero mi ebook</a>
-          <a class="boton boton-borde" href="#creadoras">Ver qué incluye</a>
+        <span class="etiqueta">Redes, webs y asesorías</span>
+        <h1>Tus redes pueden <span>trabajar para ti</span></h1>
+        <p class="bajada">Soy Vale Pérez, creadora de contenido y fundadora de la agencia Factor V. Te ayudo a que tu negocio o tu marca personal crezca en internet.</p>
+        <div class="caminos">
+          <a class="boton boton-rosado" href="#servicios">Ver servicios y precios</a>
+          <a class="boton boton-borde" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Escríbeme</a>
         </div>
-        <p style="margin-top:22px;font-size:.95rem">Tienes un negocio? <a href="#negocios" style="color:var(--burdeo);font-weight:600">Conoce Factor V →</a></p>
       </div>
       <div class="escenario" aria-hidden="false">
         <div class="composicion">
@@ -252,6 +275,164 @@
         <span class="destello d2" aria-hidden="true">✦</span>
         <span class="destello d3" aria-hidden="true">✦</span>
       </div>
+    </div>
+  </section>
+
+  <!-- Servicios: lo que ofrece Vale, con precio y acceso directo -->
+  <section class="servicios" id="servicios">
+    <div class="contenedor">
+      <div class="cabeza">
+        <span class="etiqueta">Servicios</span>
+        <h2>Qué necesitas hoy?</h2>
+      </div>
+      <div class="opciones">
+        <a class="opcion" href="#planes">
+          <h3>Community manager</h3>
+          <p>Me hago cargo de las redes de tu negocio, desde la estrategia hasta publicar.</p>
+          <p class="valor"><small>Desde</small> $300.000 <small>al mes</small></p>
+          <span class="ir">Ver los planes →</span>
+        </a>
+        <a class="opcion" href="#desarrollo-web">
+          <h3>Desarrollo web</h3>
+          <p>Diseño la página de tu negocio con tu marca y la dejo en línea.</p>
+          <p class="valor"><small>Desde</small> $150.000</p>
+          <span class="ir">Ver qué incluye →</span>
+        </a>
+        <a class="opcion" href="#asesoria">
+          <h3>Asesoría 1 a 1</h3>
+          <p>Tú grabas y editas. Yo te armo el plan y 12 guiones para el mes.</p>
+          <p class="valor">$50.000</p>
+          <span class="ir">Ver qué incluye →</span>
+        </a>
+        <a class="opcion" href="#creadoras">
+          <h3>Ebook De 0 a 10K</h3>
+          <p>Aprende a crecer en redes y a ganar dinero con tu contenido, a tu ritmo.</p>
+          <p class="valor js-barra">$15.000</p>
+          <span class="ir">Ver el ebook →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Camino negocios (Factor V) -->
+  <section class="negocios" id="factor-v">
+    <span id="negocios"></span><!-- enlaces antiguos -->
+    <span class="brillo" aria-hidden="true" style="color:var(--rosado);top:1.2%;right:5%;font-size:1.8rem;animation-delay:.4s">✦</span>
+    <span class="brillo" aria-hidden="true" style="color:var(--amarillo);top:30%;left:2%;font-size:1.1rem;animation-delay:1.3s">✦</span>
+    <span class="brillo" aria-hidden="true" style="color:var(--rosado);top:62%;right:1.5%;font-size:1.2rem;animation-delay:2s">✦</span>
+    <span class="brillo" aria-hidden="true" style="color:var(--amarillo);top:94%;left:40%;font-size:1rem;animation-delay:.9s">✦</span>
+    <div class="contenedor">
+      <span class="etiqueta">Mi agencia</span>
+      <h2><span class="firma">Factor V</span></h2>
+      <p>La misma edición por la que me eligen las marcas, ahora para tu negocio. Manejo tus redes, creo tu página web
+         y te asesoro si prefieres hacerlo tú.</p>
+
+      <h3 class="subtitulo" id="planes">Planes de community manager</h3>
+      <p class="baja-sub">Estrategia, grabación, edición y publicación. Yo me encargo de todo.</p>
+      <div class="planes">
+        <article class="plan">
+          <h3>Básico</h3>
+          <p class="precio">$300.000 <small>CLP / mes</small></p>
+          <ul>
+            <li>4 reels al mes (1 a la semana)</li>
+            <li>1 sesión de grabación al mes, de hasta 2 horas</li>
+            <li>Estrategia, edición y copywriting</li>
+            <li>Programación y publicación</li>
+            <li>1 historia diaria + reposteos</li>
+            <li>4 gráficas extra para historias</li>
+            <li>Optimización del perfil</li>
+            <li>1 campaña mensual en Meta Ads</li>
+            <li>Reunión mensual y reporte de resultados</li>
+          </ul>
+          <a class="boton boton-borde" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Lo quiero</a>
+        </article>
+        <article class="plan destacado">
+          <span class="sello">Recomendado</span>
+          <h3>Estándar</h3>
+          <p class="precio">$450.000 <small>CLP / mes</small></p>
+          <ul>
+            <li>8 reels al mes (2 a la semana)</li>
+            <li>2 sesiones de grabación al mes, de hasta 2 horas cada una</li>
+            <li>Estrategia, edición y copywriting</li>
+            <li>Programación y publicación</li>
+            <li>1 historia diaria + reposteos</li>
+            <li>8 gráficas extra para historias</li>
+            <li>Optimización del perfil</li>
+            <li>1 campaña mensual en Meta Ads</li>
+            <li>Reunión mensual y reporte de resultados</li>
+          </ul>
+          <a class="boton boton-burdeo" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Lo quiero</a>
+        </article>
+        <article class="plan">
+          <h3>Premium</h3>
+          <p class="precio">$600.000 <small>CLP / mes</small></p>
+          <ul>
+            <li>12 reels al mes (3 a la semana)</li>
+            <li>3 sesiones de grabación al mes, de hasta 2 horas cada una</li>
+            <li>Estrategia, edición y copywriting</li>
+            <li>Programación y publicación</li>
+            <li>1 historia diaria + reposteos</li>
+            <li>12 gráficas extra para historias</li>
+            <li>Optimización del perfil</li>
+            <li>1 campaña mensual en Meta Ads</li>
+            <li>Reunión mensual y reporte de resultados</li>
+          </ul>
+          <a class="boton boton-borde" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Lo quiero</a>
+        </article>
+      </div>
+
+      <!-- Desarrollo web -->
+      <article class="asesoria" id="desarrollo-web">
+        <div>
+          <span class="sello">Nuevo</span>
+          <h3>Desarrollo web</h3>
+          <p>Tu negocio con página propia. La diseño con tu marca y la dejo en línea, lista para poner en tu Instagram.</p>
+          <p class="precio"><small>Desde</small> $150.000 <small>CLP</small></p>
+          <a class="boton boton-burdeo" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Quiero mi página web</a>
+          <p class="nota">Escríbeme <strong>WEB</strong> por inbox y te cuento cómo partimos.</p>
+        </div>
+        <ul>
+          <li>Página de una sola vista, con hasta 5 secciones</li>
+          <li>Diseño a medida con los colores y letras de tu marca</li>
+          <li>Textos pensados para vender</li>
+          <li>Adaptada a celular y computador</li>
+          <li>Botones a tu WhatsApp, Instagram o link de pago</li>
+          <li>Conexión con tu dominio y publicación</li>
+          <li>2 rondas de cambios antes de publicar</li>
+          <li>Tiendas online y páginas más grandes se cotizan aparte</li>
+        </ul>
+      </article>
+      <!-- Asesoría 1 a 1: para quien graba y edita por su cuenta -->
+      <article class="asesoria" id="asesoria">
+        <div>
+          <span class="sello">Nuevo</span>
+          <h3>Asesoría 1 a 1</h3>
+          <p>Prefieres grabar y editar tú? Nos juntamos, te armo el plan y sales con tu mes de contenido resuelto.</p>
+          <p class="precio">$50.000 <small>CLP · pago único</small></p>
+          <a class="boton boton-burdeo" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Quiero mi asesoría</a>
+          <p class="nota">Escríbeme <strong>ASESORÍA</strong> por inbox y te cuento cómo partimos.</p>
+        </div>
+        <ul>
+          <li>Formulario previo, para llegar a la reunión conociendo tu cuenta</li>
+          <li>Reunión de 1 hora, online o presencial</li>
+          <li>Hoja de ruta escrita, hecha para ti</li>
+          <li>12 guiones en formatos virales, 3 por semana durante un mes</li>
+          <li>Feedback de tus videos grabados</li>
+        </ul>
+      </article>
+
+      <h3 class="subtitulo">Cómo trabajo tus redes</h3>
+      <ol class="metodo">
+        <li><strong>Análisis</strong>Reviso tu Instagram y te asesoro.</li>
+        <li><strong>Branding</strong>Si no tienes, lo creamos. Viene incluido.</li>
+        <li><strong>Tendencias</strong>Busco lo que está funcionando.</li>
+        <li><strong>Objetivo</strong>Vender más, generar confianza o posicionarte.</li>
+        <li><strong>Calendario</strong>Planifico el mes de reels e historias.</li>
+        <li><strong>Grabación</strong>Voy a tu local y grabo.</li>
+        <li><strong>Aprobación</strong>Edito y te lo muestro antes de publicar.</li>
+        <li><strong>Publicación</strong>Con tu visto bueno, lo publico.</li>
+      </ol>
+      <!-- Testimonios: se agregan cuando Valentina los tenga -->
     </div>
   </section>
 
@@ -334,7 +515,7 @@
            les enseño el camino que yo misma recorrí.</p>
         <p style="margin-top:20px;font-weight:600">Algunas marcas con las que he trabajado:</p>
         <ul class="marcas">
-          <li>Adidas</li><li>Falabella</li><li>Nivea</li><li>Maybelline</li>
+          <li>Adidas</li><li>Falabella</li><li>Nivea</li><li>Maybelline</li><li>Ripley</li><li>Salfa</li>
         </ul>
       </div>
     </div>
@@ -363,124 +544,6 @@
           <span class="ir">Revisar la mía →</span>
         </a>
       </div>
-    </div>
-  </section>
-
-  <!-- 4 · Camino negocios (Factor V) -->
-  <section class="negocios" id="negocios">
-    <span class="brillo" aria-hidden="true" style="color:var(--rosado);top:4%;right:5%;font-size:1.8rem;animation-delay:.4s">✦</span>
-    <span class="brillo" aria-hidden="true" style="color:var(--amarillo);top:30%;left:2%;font-size:1.1rem;animation-delay:1.3s">✦</span>
-    <span class="brillo" aria-hidden="true" style="color:var(--rosado);top:62%;right:1.5%;font-size:1.2rem;animation-delay:2s">✦</span>
-    <span class="brillo" aria-hidden="true" style="color:var(--amarillo);top:94%;left:40%;font-size:1rem;animation-delay:.9s">✦</span>
-    <div class="contenedor">
-      <span class="etiqueta">Para negocios</span>
-      <h2>Tu community manager, con <span class="firma">Factor V</span></h2>
-      <p>Me hago cargo de tus redes de principio a fin: estrategia, grabación, edición y publicación.
-         La misma edición por la que me eligen las marcas, ahora para tu negocio.</p>
-
-      <ol class="metodo">
-        <li><strong>Análisis</strong>Reviso tu Instagram y te asesoro.</li>
-        <li><strong>Branding</strong>Si no tienes, lo creamos. Viene incluido.</li>
-        <li><strong>Tendencias</strong>Busco lo que está funcionando.</li>
-        <li><strong>Objetivo</strong>Vender más, generar confianza o posicionarte.</li>
-        <li><strong>Calendario</strong>Planifico el mes de reels e historias.</li>
-        <li><strong>Grabación</strong>Voy a tu local y grabo.</li>
-        <li><strong>Aprobación</strong>Edito y te lo muestro antes de publicar.</li>
-        <li><strong>Publicación</strong>Con tu visto bueno, lo publico.</li>
-      </ol>
-
-      <div class="planes">
-        <article class="plan">
-          <h3>Básico</h3>
-          <p class="precio">$300.000 <small>CLP / mes</small></p>
-          <ul>
-            <li>4 reels al mes (1 a la semana)</li>
-            <li>1 sesión de grabación al mes, de hasta 2 horas</li>
-            <li>Estrategia, edición y copywriting</li>
-            <li>Programación y publicación</li>
-            <li>1 historia diaria + reposteos</li>
-            <li>4 gráficas extra para historias</li>
-            <li>Optimización del perfil</li>
-            <li>1 campaña mensual en Meta Ads</li>
-            <li>Reunión mensual y reporte de resultados</li>
-          </ul>
-          <a class="boton boton-borde" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Lo quiero</a>
-        </article>
-        <article class="plan destacado">
-          <span class="sello">Recomendado</span>
-          <h3>Estándar</h3>
-          <p class="precio">$450.000 <small>CLP / mes</small></p>
-          <ul>
-            <li>8 reels al mes (2 a la semana)</li>
-            <li>2 sesiones de grabación al mes, de hasta 2 horas cada una</li>
-            <li>Estrategia, edición y copywriting</li>
-            <li>Programación y publicación</li>
-            <li>1 historia diaria + reposteos</li>
-            <li>8 gráficas extra para historias</li>
-            <li>Optimización del perfil</li>
-            <li>1 campaña mensual en Meta Ads</li>
-            <li>Reunión mensual y reporte de resultados</li>
-          </ul>
-          <a class="boton boton-burdeo" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Lo quiero</a>
-        </article>
-        <article class="plan">
-          <h3>Premium</h3>
-          <p class="precio">$600.000 <small>CLP / mes</small></p>
-          <ul>
-            <li>12 reels al mes (3 a la semana)</li>
-            <li>3 sesiones de grabación al mes, de hasta 2 horas cada una</li>
-            <li>Estrategia, edición y copywriting</li>
-            <li>Programación y publicación</li>
-            <li>1 historia diaria + reposteos</li>
-            <li>12 gráficas extra para historias</li>
-            <li>Optimización del perfil</li>
-            <li>1 campaña mensual en Meta Ads</li>
-            <li>Reunión mensual y reporte de resultados</li>
-          </ul>
-          <a class="boton boton-borde" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Lo quiero</a>
-        </article>
-      </div>
-
-      <!-- Asesoría 1 a 1: para quien graba y edita por su cuenta -->
-      <article class="asesoria" id="asesoria">
-        <div>
-          <span class="sello">Nuevo</span>
-          <h3>Asesoría 1 a 1</h3>
-          <p>Prefieres grabar y editar tú? Nos juntamos, te armo el plan y sales con tu mes de contenido resuelto.</p>
-          <p class="precio">$50.000 <small>CLP · pago único</small></p>
-          <a class="boton boton-burdeo" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Quiero mi asesoría</a>
-          <p class="nota">Escríbeme <strong>ASESORÍA</strong> por inbox y te cuento cómo partimos.</p>
-        </div>
-        <ul>
-          <li>Formulario previo, para llegar a la reunión conociendo tu cuenta</li>
-          <li>Reunión de 1 hora, online o presencial</li>
-          <li>Hoja de ruta escrita, hecha para ti</li>
-          <li>12 guiones en formatos virales, 3 por semana durante un mes</li>
-          <li>Feedback de tus videos grabados</li>
-        </ul>
-      </article>
-      <!-- Desarrollo web -->
-      <article class="asesoria" id="desarrollo-web">
-        <div>
-          <span class="sello">Nuevo</span>
-          <h3>Desarrollo web</h3>
-          <p>Tu negocio con página propia. La diseño con tu marca y la dejo en línea, lista para poner en tu Instagram.</p>
-          <p class="precio"><small>Desde</small> $150.000 <small>CLP</small></p>
-          <a class="boton boton-burdeo" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Quiero mi página web</a>
-          <p class="nota">Escríbeme <strong>WEB</strong> por inbox y te cuento cómo partimos.</p>
-        </div>
-        <ul>
-          <li>Página de una sola vista, con hasta 5 secciones</li>
-          <li>Diseño a medida con los colores y letras de tu marca</li>
-          <li>Textos pensados para vender</li>
-          <li>Adaptada a celular y computador</li>
-          <li>Botones a tu WhatsApp, Instagram o link de pago</li>
-          <li>Conexión con tu dominio y publicación</li>
-          <li>2 rondas de cambios antes de publicar</li>
-          <li>Tiendas online y páginas más grandes se cotizan aparte</li>
-        </ul>
-      </article>
-      <!-- Testimonios: se agregan cuando Valentina los tenga -->
     </div>
   </section>
 
