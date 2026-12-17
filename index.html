@@ -65,6 +65,27 @@
   .opcion .valor small { font-family: "Poppins", sans-serif; font-size: .75rem; }
   .opcion .ir { font-weight: 800; color: var(--rosado); }
 
+  /* Cotizador */
+  .cotizador .cabeza { text-align: center; margin-bottom: 32px; }
+  .cotizacion { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: start; }
+  .cotizacion fieldset { border: 0; min-width: 0; margin-bottom: 28px; }
+  .cotizacion legend { font-weight: 800; font-size: 1.2rem; margin-bottom: 12px; }
+  .alternativa { display: flex; gap: 14px; align-items: center; background: var(--blanco); border: 3px solid transparent; border-radius: 18px;
+                 padding: 12px 18px; margin-bottom: 10px; cursor: pointer; font-size: .92rem; line-height: 1.4; }
+  .alternativa strong { display: block; font-size: 1.02rem; }
+  .alternativa input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--rosado); }
+  .alternativa:has(input:checked) { border-color: var(--rosado); }
+  .alternativa:has(input:focus-visible) { outline: 3px solid var(--burdeo); outline-offset: 2px; }
+  .resumen { position: sticky; top: 90px; background: var(--burdeo); color: var(--crema); border-radius: 24px; padding: 30px; }
+  .resumen h3 { font-weight: 800; font-size: 1.3rem; text-transform: uppercase; margin-bottom: 14px; }
+  .resumen .bloque { border-top: 1px solid #ffffff40; padding: 16px 0; }
+  .resumen .fila { display: flex; justify-content: space-between; gap: 16px; font-size: .95rem; }
+  .resumen .fila span:last-child { white-space: nowrap; }
+  .resumen .total { align-items: baseline; margin-top: 8px; font-weight: 600; }
+  .resumen .total span:last-child { font-family: "Alfa Slab One", serif; font-weight: 400; font-size: 1.8rem; color: var(--amarillo); line-height: 1.2; }
+  .resumen .boton { display: block; text-align: center; margin-top: 8px; }
+  .resumen .nota { font-size: .85rem; margin-top: 12px; }
+
   /* Herramientas gratis (hacen volver a la gente a la web) */
   .herramientas { background: var(--amarillo); }
   .herramientas .cabeza { text-align: center; max-width: 640px; margin: 0 auto 32px; }
@@ -221,6 +242,8 @@
     .cifras ul { grid-template-columns: 1fr 1fr; }
     .planes { grid-template-columns: 1fr; }
     .opciones { grid-template-columns: 1fr; }
+    .cotizacion { grid-template-columns: 1fr; gap: 8px; }
+    .resumen { position: static; padding: 26px 22px; }
     .menu { gap: 8px; }
     nav { gap: 8px; }
     .logo { font-size: 1.25rem; white-space: nowrap; }
@@ -239,6 +262,7 @@
     <a class="logo" href="#inicio">Vale Pérez</a>
     <ul class="menu">
       <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#cotizador">Cotizador</a></li>
       <li class="movil"><a class="pestana pestana-fv" href="#factor-v">Factor V</a></li>
       <li class="movil"><a class="pestana" href="#creadoras">✦ Mi ebook</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -311,6 +335,41 @@
           <span class="ir">Ver el ebook →</span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- Cotizador: los precios están en el script del final, si cambia uno hay que corregirlo ahí también -->
+  <section class="cotizador" id="cotizador">
+    <div class="contenedor">
+      <div class="cabeza">
+        <span class="etiqueta">Cotizador</span>
+        <h2>Arma tu cotización</h2>
+        <p>Elige lo que necesitas y mira el total en el momento, con IVA incluido.</p>
+      </div>
+      <form class="cotizacion" id="form-cotizador">
+        <div>
+          <fieldset>
+            <legend>Cómo quieres trabajar tus redes?</legend>
+            <label class="alternativa"><input type="radio" name="redes" value="basico" checked><span><strong>4 reels al mes</strong>Plan Básico, yo grabo, edito y publico</span></label>
+            <label class="alternativa"><input type="radio" name="redes" value="estandar"><span><strong>8 reels al mes</strong>Plan Estándar, 2 reels por semana</span></label>
+            <label class="alternativa"><input type="radio" name="redes" value="premium"><span><strong>12 reels al mes</strong>Plan Premium, 3 reels por semana</span></label>
+            <label class="alternativa"><input type="radio" name="redes" value="asesoria"><span><strong>Grabo y edito yo</strong>Asesoría 1 a 1, con tu plan y 12 guiones</span></label>
+            <label class="alternativa"><input type="radio" name="redes" value="no"><span><strong>Por ahora no</strong>Solo necesito una página web</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Necesitas una página web?</legend>
+            <label class="alternativa"><input type="radio" name="web" value="no" checked><span><strong>No, gracias</strong>Ya tengo o la veo después</span></label>
+            <label class="alternativa"><input type="radio" name="web" value="sencilla"><span><strong>Sí, una sencilla</strong>Una sola vista, con hasta 5 secciones</span></label>
+            <label class="alternativa"><input type="radio" name="web" value="grande"><span><strong>Una tienda o algo más grande</strong>Me cuentas tu idea y la cotizo aparte</span></label>
+          </fieldset>
+        </div>
+        <div class="resumen">
+          <h3>Tu cotización</h3>
+          <div id="detalle" aria-live="polite"></div>
+          <a class="boton boton-rosado" id="enviar-cotizacion" href="https://ig.me/m/valeperez.e" target="_blank" rel="noopener">Enviar por Instagram</a>
+          <p class="nota" id="nota-cotizacion" role="status">Al tocar el botón se copia tu cotización. Solo pégala en el chat.</p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -603,6 +662,63 @@
       todos(".js-cuenta", function (el) { el.textContent = texto; });
     }
     tic(); setInterval(tic, 30000);
+  })();
+</script>
+<script>
+  // Cotizador. Valores netos, fuente referencia/planes.md
+  (function () {
+    var IVA = 0.19;
+    var REDES = {
+      basico:   { nombre: "Plan Básico, 4 reels al mes", neto: 300000, mensual: true },
+      estandar: { nombre: "Plan Estándar, 8 reels al mes", neto: 450000, mensual: true },
+      premium:  { nombre: "Plan Premium, 12 reels al mes", neto: 600000, mensual: true },
+      asesoria: { nombre: "Asesoría 1 a 1", neto: 50000 }
+    };
+    var WEB = { sencilla: { nombre: "Página web sencilla", neto: 150000, desde: true } };
+    var form = document.getElementById("form-cotizador"), detalle = document.getElementById("detalle"),
+        boton = document.getElementById("enviar-cotizacion"), nota = document.getElementById("nota-cotizacion"),
+        notaInicial = nota.textContent, mensaje = "";
+    function pesos(n) { return "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, "."); }
+    function fila(a, b, clase) { return '<div class="fila ' + (clase || "") + '"><span>' + a + "</span><span>" + b + "</span></div>"; }
+    function bloque(titulo, items) {
+      if (!items.length) return "";
+      var neto = items.reduce(function (t, i) { return t + i.neto; }, 0), iva = Math.round(neto * IVA);
+      var desde = items.some(function (i) { return i.desde; }) ? "desde " : "";
+      mensaje += items.map(function (i) { return "- " + i.nombre; }).join("\n") + "\n  " + titulo + ", " + desde + pesos(neto + iva) + " con IVA\n";
+      return '<div class="bloque">' + items.map(function (i) { return fila(i.nombre, (i.desde ? "desde " : "") + pesos(i.neto)); }).join("") +
+        fila("IVA 19%", pesos(iva)) + fila(titulo, (desde ? "<small style=\"font:600 .8rem Poppins,sans-serif\">desde</small> " : "") + pesos(neto + iva), "total") + "</div>";
+    }
+    function calcular() {
+      var redes = form.elements.redes.value, web = form.elements.web.value, mes = [], una = [];
+      if (REDES[redes]) (REDES[redes].mensual ? mes : una).push(REDES[redes]);
+      if (WEB[web]) una.push(WEB[web]);
+      mensaje = "Hola Vale! Armé esta cotización en tu web\n\n";
+      var html = bloque("Total al mes", mes) + bloque("Pago único", una);
+      if (web === "grande") {
+        html += '<div class="bloque">' + fila("Tienda o página más grande", "a cotizar") + "</div>";
+        mensaje += "- Tienda o página web más grande, para cotizar\n";
+      }
+      var vacio = !html;
+      detalle.innerHTML = vacio ? '<div class="bloque">Elige al menos una opción para ver tu total.</div>' : html;
+      boton.style.display = vacio ? "none" : "";
+      nota.textContent = vacio ? "" : notaInicial;
+    }
+    function copiar(texto) {
+      var t = document.createElement("textarea"), ok = false;
+      t.value = texto; t.readOnly = true; t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, texto.length);
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      t.remove();
+      if (ok) return Promise.resolve();
+      return navigator.clipboard ? navigator.clipboard.writeText(texto) : Promise.reject();
+    }
+    boton.addEventListener("click", function () {
+      copiar(mensaje).then(function () { nota.textContent = "Listo! Tu cotización está copiada, pégala en el chat."; },
+        function () { nota.textContent = "No se pudo copiar. Cuéntame por el chat qué elegiste."; });
+    });
+    form.addEventListener("change", calcular);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    calcular();
   })();
 </script>
 </body>
